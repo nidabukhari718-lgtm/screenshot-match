@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Calculators are data: add one entry to `src/lib/calculators.ts` (fields + pure `compute`) and an icon in `src/lib/site-data.ts`; the `/calculators/$slug` template renders it. Why: one template for every tool page.
+- Keep `src/lib/calculators.ts` free of React and icon imports. Why: the math is unit-tested in `src/test/calculators.test.ts`.
+- Guides, services and hubs are data in `src/lib/site-data.ts` rendered by one route template each. Move guides to a database table before the list grows beyond a few dozen. Why: text in code files counts against server memory.
+- Charts are the hand-written SVG components in `src/components/site/charts.tsx`; do not add a chart library to tool pages. Why: page speed.
+- Colors, fonts and effects come from tokens/utilities in `src/styles.css` (`zone-dark`, `glow-ring`, `glow-card`, `glass`, `card-light`, `card-dark`); no raw color classes in components.
+- Public forms submit through server functions in `src/lib/leads.functions.ts`, which insert with the admin client; the tables have no visitor-facing policies. Why: visitors must never read submissions.
+- Consent goes through `src/lib/consent.ts` only; the Consent Mode defaults script stays the first `head().scripts` entry in `__root.tsx`.
+- Shareable calculator state lives in the `v` search param (`key:value,key:value`), plus optional `state`.
